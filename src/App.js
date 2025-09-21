@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { Box } from "@mui/material";
+import Sidebar from "./components/Sidebar";
+import Navbar from "./components/Navbar";
+import Dashboard from "./components/Dashboard";
+import AddTaskModal from "./components/AddTaskModal";
+import "./App.css";
 
 function App() {
+  const [addOpen, setAddOpen] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Box className="app-layout">
+      <Sidebar />
+
+      <Box className="main-content">
+        <Navbar onAddClick={() => setAddOpen(true)} />
+        <Dashboard />
+      </Box>
+
+      <AddTaskModal open={addOpen} onClose={() => setAddOpen(false)} />
+    </Box>
   );
 }
 
